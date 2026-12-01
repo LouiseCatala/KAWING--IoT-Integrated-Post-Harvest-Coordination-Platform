@@ -83,7 +83,10 @@ export default function AnnouncementsBoard({
     return () => { cancelled = true; };
   }, [liveRevision]);
 
-  const userNotifications = notifications.filter(n => n.userEmail === user.email);
+  const userNotifications = notifications.filter(n => n.userEmail === user.email).sort((a, b) => {
+    const time = (id: string) => Number(/^n_(\d{13})_/.exec(id)?.[1] || 0);
+    return time(b.id) - time(a.id);
+  });
   const unreadNotifications = userNotifications.filter(n => !n.isRead);
 
   const announcements = storedAnnouncements;
