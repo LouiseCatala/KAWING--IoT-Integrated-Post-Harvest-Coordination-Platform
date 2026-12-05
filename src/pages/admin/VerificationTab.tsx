@@ -197,7 +197,7 @@ export default function VerificationTab({
             filteredPendingUsers.map((u) => (
               <div 
                 key={`${u.name}-${u.role}-${u.email || ''}`} 
-                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden"
+                className="workspace-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden"
               >
                 {/* Header Section */}
                 <div>
@@ -444,7 +444,7 @@ export default function VerificationTab({
       )}
       {decision && (
         <div className="fixed inset-0 z-60 flex items-center justify-center overflow-y-auto bg-slate-950/70 p-3 md:p-4 backdrop-blur-sm">
-          <div role="dialog" aria-modal="true" className="my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto rounded-2xl md:rounded-3xl border border-slate-700 bg-white p-4 md:p-6 shadow-2xl dark:bg-slate-900">
+          <div role="dialog" aria-modal="true" className="workspace-dialog my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto rounded-2xl md:rounded-3xl border border-slate-700 bg-white p-4 md:p-6 shadow-2xl dark:bg-slate-900">
             <h3 className="text-lg font-black text-slate-900 dark:text-white">{decision.action === 'approve' ? (lang === 'en' ? 'Approve Registration' : 'Aprubahan ang Rehistrasyon') : decision.action === 'reject' ? (lang === 'en' ? 'Reject Registration' : 'Tanggihan ang Rehistrasyon') : (lang === 'en' ? 'Request Corrections' : 'Humingi ng Pagwawasto')}</h3>
             <p className="mt-2 text-sm text-slate-500">{lang === 'en' ? 'Applicant:' : 'Aplikante:'} <b>{decision.user.name}</b></p>
             {decision.action !== 'approve' && <textarea autoFocus required value={decisionReason} onChange={(e) => setDecisionReason(e.target.value)} placeholder={decision.action === 'reject' ? (lang === 'en' ? 'Explain why the application is rejected…' : 'Ipaliwanag kung bakit tinatanggihan ang aplikasyon…') : (lang === 'en' ? 'List the documents or information that must be corrected…' : 'Ilista ang mga dokumento o impormasyong kailangang itama…')} className="mt-4 min-h-28 w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-sm text-slate-900 outline-none focus:border-emerald-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white" />}

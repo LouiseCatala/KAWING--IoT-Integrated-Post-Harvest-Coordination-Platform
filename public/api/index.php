@@ -972,7 +972,7 @@ try {
             . "Do not claim to perform actions. Give safe interface steps and use exact KAWING navigation labels.\n"
             . "Answer in the user's language style and return plain text. Keep answers simple, short, and direct to the point.\n"
             . "Give only what is needed. Do not add greetings, filler, repeated explanations, unnecessary background, or a closing summary.\n"
-            . "Prefer one short paragraph or at most three short steps unless safety or a complete requested list requires more.\n"
+            . "Keep routine answers to one or two short sentences, roughly 40 words or fewer. For instructions, use at most three short steps unless safety or a complete requested list requires more.\n"
             . "If KAWING behavior is not covered, say you are not certain and direct the user to Help & FAQs or an administrator.";
         $contents = [];
         $openAiConversation = [];

@@ -149,7 +149,7 @@ export default function UserProfileModal({
         initial={{ scale: 0.95, opacity: 0, y: 10 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.95, opacity: 0, y: 10 }}
-        className="mx-auto flex max-h-[calc(100dvh-1rem)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white text-left shadow-2xl dark:border-slate-800 dark:bg-slate-900 md:max-h-[calc(100dvh-2rem)]"
+        className="workspace-dialog mx-auto flex max-h-[calc(100dvh-1rem)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white text-left shadow-2xl dark:border-slate-800 dark:bg-slate-900 md:max-h-[calc(100dvh-2rem)]"
       >
         {/* Modal Header */}
         <div className="relative flex shrink-0 items-center justify-between bg-gradient-to-r from-emerald-600 to-teal-700 px-4 py-4 text-white md:px-6 md:py-5">
@@ -531,7 +531,7 @@ export default function UserProfileModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby="profile-save-confirm-title"
-            className="flex max-h-[calc(100dvh-1rem)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 md:max-h-[calc(100dvh-2rem)]"
+            className="workspace-dialog flex max-h-[calc(100dvh-1rem)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900 md:max-h-[calc(100dvh-2rem)]"
           >
             <div className="bg-emerald-700 px-5 py-4 text-white">
               <h4 id="profile-save-confirm-title" className="text-base font-extrabold">

@@ -311,7 +311,7 @@ export default function ProductionLoanFarmer({
       {activeSubTab === 'available' && (
         <div className="space-y-4">
           {availableBuyers.length === 0 ? (
-            <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div className="workspace-empty-state p-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
               <div className="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
                 <Landmark className="w-8 h-8" />
               </div>
@@ -333,7 +333,7 @@ export default function ProductionLoanFarmer({
                 const fullRepaymentMethod = config.repaymentMethod || 'Harvest-Based Repayment (Farmer as Planter - Harvest allocated to Buyer)';
                 const shortRepaymentMethod = fullRepaymentMethod.split('(')[0].trim();
                 return (
-                  <div key={buyer.name} className="overflow-x-auto rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+                  <div key={buyer.name} className="workspace-card overflow-x-auto rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">
                     <div className="grid min-w-0 grid-cols-1 md:min-w-[1000px] md:grid-cols-[1.3fr_1fr_0.7fr_1fr_1.2fr_auto] items-center gap-5">
                       <div className="min-w-0 space-y-2">
                         <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400">
@@ -418,7 +418,7 @@ export default function ProductionLoanFarmer({
       {activeSubTab === 'my_requests' && (
         <div className="space-y-4">
           {filteredMyRequests.length === 0 ? (
-            <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div className="workspace-empty-state p-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
               <FileText className="w-12 h-12 text-slate-300 dark:text-slate-700 mx-auto" />
               <h3 className="text-base font-bold text-slate-700 dark:text-slate-300">
                 {lang === 'en' ? 'No Loan Requests Found' : 'Walang Nahanap na Hiling na Pautang'}
@@ -438,7 +438,7 @@ export default function ProductionLoanFarmer({
                 return (
                   <div
                     key={req.id}
-                    className={`bg-white dark:bg-slate-900 border rounded-2xl p-5 shadow-2xs hover:shadow-md transition-all space-y-3 relative overflow-hidden ${
+                    className={`workspace-card bg-white dark:bg-slate-900 border rounded-2xl p-5 shadow-2xs hover:shadow-md transition-all space-y-3 relative overflow-hidden ${
                       isApproved
                         ? 'border-rose-400 dark:border-rose-600 ring-2 ring-rose-500/20'
                         : 'border-slate-200 dark:border-slate-800'

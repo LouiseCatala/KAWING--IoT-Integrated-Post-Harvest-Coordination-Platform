@@ -1374,18 +1374,19 @@ html:not(.dark) .admin-dashboard-shell .dashboard-main ::selection {
   @media (max-width: 767px) {
     .grainy-overlay { bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
   }
-  /* Each PNG has different transparent margins. Size the painted pose to 140px high. */
+  /* Each PNG has different transparent margins; align the visible poses at the corner. */
   .grainy-overlay .grainy-character { width: 187px; height: 140px; right: 0; bottom: 0; scale: 1.22; transform-origin: bottom right; }
   .grainy-character img[alt="Grainy talking"] { width: 208px; max-width: none; right: -42px; bottom: -8px; }
   .grainy-character img[alt="Grainy enthusiastically explaining"] { width: 127px; right: -11px; bottom: -3px; }
   .grainy-character img[alt="Grainy thinking about the question"] { width: 112px; right: 8px; bottom: -2px; }
   .grainy-overlay .grainy-character-peeking {
-    width: 64px;
+    width: 92px;
+    height: 180px;
     right: 0;
-    overflow: hidden;
+    overflow: visible;
     bottom: 0;
   }
-  .grainy-character-peeking > img { width: 187px; max-width: none; right: -46px; }
+  .grainy-character-peeking > img { width: 240px; max-width: none; right: -62px; }
   .grainy-character-peeking > button { clip-path: none !important; }
   .grainy-overlay .grainy-chat {
     bottom: min(173px, 23dvh);
@@ -1496,3 +1497,198 @@ html:not(.dark) .admin-dashboard-shell .dashboard-main ::selection {
   .auth-utility-bar button { min-height: 44px; }
 }
 html.dark .desktop-sidebar-shell .sidebar-nav-button svg { color: #fff; }
+
+/* Shared workspace polish: consistent reading and control hierarchy. */
+.admin-dashboard-shell .dashboard-main .text-\[8px\],
+.admin-dashboard-shell .dashboard-main .text-\[9px\],
+.admin-dashboard-shell .dashboard-main .text-\[10px\],
+.admin-dashboard-shell .dashboard-main .text-\[11px\] {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.admin-dashboard-shell .dashboard-main :is(input, select, textarea, button):focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+:is(.farmer-module, .buyer-module, .admin-dashboard-shell) .dashboard-main > div:first-of-type h1 {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+:is(.farmer-module, .buyer-module, .admin-dashboard-shell) .dashboard-main > div:first-of-type p {
+  max-width: 68ch;
+  line-height: 1.55;
+}
+
+@media (max-width: 767px) {
+  .desktop-sidebar-shell .sidebar-nav-button .sidebar-expanded-only {
+    width: 4.5rem;
+    font-size: 0.6875rem;
+    line-height: 0.85rem;
+    text-overflow: clip;
+    overflow-wrap: normal;
+  }
+  .admin-dashboard-shell aside nav > button span:not(.rounded-full) {
+    font-size: 0.6875rem;
+    line-height: 0.85rem;
+  }
+  :is(.farmer-module, .buyer-module, .admin-dashboard-shell) .dashboard-main > div:first-of-type {
+    margin-bottom: 1.125rem;
+  }
+  :is(.farmer-module, .buyer-module, .admin-dashboard-shell) .dashboard-main > div:first-of-type h1 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  :is(.farmer-module, .buyer-module, .admin-dashboard-shell) .dashboard-main > div:first-of-type p {
+    font-size: 0.875rem;
+  }
+  :is(.farmer-module, .buyer-module, .admin-dashboard-shell) .dashboard-main [role="dialog"] :is(input, select, textarea) {
+    font-size: 1rem;
+  }
+}
+
+/* Shared visual system for the existing farmer, buyer and admin workflows. */
+.workspace-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 15rem;
+  padding: clamp(1.5rem, 5vw, 3rem) 1rem;
+  border-radius: 1rem;
+}
+
+.workspace-empty-state > :is(h3, div > h3) {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.workspace-empty-state p {
+  max-width: 38ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.workspace-card {
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgb(15 23 42 / 0.045);
+}
+
+.dark .workspace-card { box-shadow: 0 2px 10px rgb(0 0 0 / 0.12); }
+.workspace-card :is(h2, h3) { line-height: 1.3; }
+.workspace-card :is(p, dd) { line-height: 1.5; }
+
+.workspace-dialog {
+  border-radius: 1rem;
+  max-width: calc(100vw - 1rem);
+  box-shadow: 0 24px 64px rgb(2 8 23 / 0.32);
+}
+
+.workspace-dialog :is(h2, h3) { line-height: 1.25; letter-spacing: -0.02em; }
+.workspace-dialog :is(p, label) { line-height: 1.5; }
+.workspace-dialog :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+.workspace-form-section {
+  border-radius: 1rem;
+  min-width: 0;
+}
+
+.workspace-form-section :is(h4, h5, legend) { line-height: 1.35; }
+.workspace-form-section :is(label, input, select, textarea) { line-height: 1.4; }
+.workspace-form-section :is(input, select, textarea) { min-height: 2.75rem; }
+
+.buyer-module .workspace-dialog :is(label, legend),
+.farmer-module .workspace-dialog :is(label, legend),
+.admin-dashboard-shell .workspace-dialog :is(label, legend) {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.buyer-module .workspace-dialog :is(input, select, textarea),
+.farmer-module .workspace-dialog :is(input, select, textarea) {
+  font-size: 1rem;
+}
+
+.auth-panel :is(label, legend),
+.auth-panel :is(dt, h3) {
+  line-height: 1.4;
+}
+
+.auth-panel :is(label, legend) { font-size: 0.875rem; }
+.auth-panel :is(input, select, textarea) { min-height: 2.75rem; font-size: 1rem; }
+
+/* Readable popup hierarchy while retaining each form's existing actions. */
+:is(.harvest-overlay, .request-service-overlay) .kawing-readable-modal :is(h2, h3),
+#auth-page [role="dialog"] :is(h2, h3),
+.admin-dashboard-shell [role="dialog"] :is(h2, h3) {
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+:is(.harvest-overlay, .request-service-overlay) .kawing-readable-modal :is(section, fieldset) > :is(h3, legend),
+#auth-page [role="dialog"] section > h3 {
+  margin-bottom: 0.75rem;
+}
+
+.farmer-partner-filters {
+  box-shadow: none;
+}
+
+.farmer-partner-filter-buttons > button,
+.farmer-loan-tabs > button,
+.price-offer-tabs > button {
+  box-shadow: none;
+}
+
+:is(.farmer-module, .buyer-module, .admin-dashboard-shell) .dashboard-main :is(h1, h2) {
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+:is(.farmer-module, .buyer-module, .admin-dashboard-shell) .dashboard-main :is(h1, h2) + p {
+  margin-top: 0.375rem;
+  line-height: 1.5;
+}
+
+:is(.request-service-overlay, .harvest-overlay) .kawing-readable-modal > header,
+:is(.request-service-overlay, .harvest-overlay) .kawing-readable-modal > div:first-child {
+  flex-shrink: 0;
+}
+
+:is(.request-service-overlay, .harvest-overlay) .kawing-readable-modal :is(label, legend),
+.buyer-module .dashboard-main dialog :is(label, legend),
+.admin-dashboard-shell .dashboard-main :is(label, dt),
+.auth-progress ~ div :is(label, legend) {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+:is(.request-service-overlay, .harvest-overlay) .kawing-readable-modal :is(input, select, textarea),
+.buyer-module .dashboard-main dialog :is(input, select, textarea) {
+  min-height: 2.75rem;
+}
+
+:is(.request-service-overlay, .harvest-overlay) .kawing-readable-modal :is(input, select, textarea):focus-visible,
+.buyer-module .dashboard-main dialog :is(input, select, textarea):focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .desktop-sidebar-shell .sidebar-nav-button .sidebar-expanded-only { text-overflow: ellipsis; }
+  .admin-dashboard-shell aside nav > button span.hidden { display: none; }
+  .grainy-overlay { left: 0; right: 0; width: 100vw; }
+  .grainy-overlay .grainy-character-peeking { right: 0; width: 92px; }
+  .grainy-overlay .grainy-character-peeking > img { right: -62px; }
+  .grainy-overlay .grainy-greeting { right: min(25vw, 100px); bottom: 84px; }
+  :is(.request-service-overlay, .harvest-overlay) .kawing-readable-modal :is(label, legend),
+  .buyer-module .dashboard-main dialog :is(label, legend) { font-size: 0.8125rem; }
+}

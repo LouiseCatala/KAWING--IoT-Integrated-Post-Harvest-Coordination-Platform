@@ -311,9 +311,9 @@ export default function Sidebar({
                   )}
                 </span>
                 <span className={`sidebar-expanded-only truncate ${isActive ? 'font-black text-white' : 'font-bold'}`}>
-                  {item.id === 'announcements' ? (
+                  {item.id === 'announcements' || item.id === 'directory' || item.id === 'harvests' || item.id === 'interests' ? (
                     <>
-                      <span className="md:hidden">{lang === 'en' ? 'Announcements' : 'Mga Anunsyo'}</span>
+                      <span className="md:hidden">{item.id === 'announcements' ? (lang === 'en' ? 'Updates' : 'Anunsyo') : item.id === 'directory' ? (lang === 'en' ? 'Requests' : 'Hiling') : item.id === 'harvests' ? (lang === 'en' ? 'Harvests' : 'Ani') : (lang === 'en' ? 'Offers' : 'Alok')}</span>
                       <span className="hidden md:inline">{lang === 'en' ? item.labelEn : item.labelTl}</span>
                     </>
                   ) : (lang === 'en' ? item.labelEn : item.labelTl)}

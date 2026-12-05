@@ -645,7 +645,7 @@ export default function FarmerDashboard({
 
   const getStatusBadge = (status: string) => {
     switch (status) {
-      case 'posted': return 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/20 dark:text-blue-400 dark:border-blue-900/50';
+      case 'posted': return 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/70';
       case 'in_progress': return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/20 dark:text-amber-400 dark:border-amber-900/50';
       case 'completed': return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/20 dark:text-emerald-400 dark:border-emerald-900/50';
       default: return 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
@@ -804,7 +804,7 @@ export default function FarmerDashboard({
               </div>
 
               {visibleMyServices.length === 0 ? (
-                <div className="rounded-2xl border border-slate-200 bg-white px-5 py-14 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div className="workspace-empty-state rounded-2xl border border-slate-200 bg-white px-5 py-14 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
                   <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500">
                     <IconFolderOpen size={25} stroke={2} aria-hidden="true" />
                   </span>
@@ -900,7 +900,7 @@ export default function FarmerDashboard({
                           key={request.id}
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="relative flex flex-col justify-between rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-all duration-300 dark:border-slate-800 dark:bg-slate-900"
+                          className="workspace-card relative flex flex-col justify-between rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-all duration-300 dark:border-slate-800 dark:bg-slate-900"
                         >
                           <div className="mb-4 flex items-start justify-between gap-3">
                             <div className="flex min-w-0 items-center gap-3">
@@ -1090,7 +1090,7 @@ export default function FarmerDashboard({
                       onClick={() => entry.kind === 'buyer'
                         ? setSelectedBuyerModal(entry.user)
                         : setSelectedOperatorModal({ ...entry.user, role: entry.serviceRole! })}
-                      className="partner-list-card group flex w-full items-center gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 px-5 py-4 text-left shadow-sm transition-all hover:border-emerald-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                      className="workspace-card partner-list-card group flex w-full items-center gap-4 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 px-5 py-4 text-left shadow-sm transition-all hover:border-emerald-500 hover:bg-slate-100 dark:hover:bg-slate-800"
                     >
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-xl group-hover:bg-emerald-950">{entry.icon}</span>
                       <span className="min-w-0 flex-1">
@@ -1529,7 +1529,7 @@ export default function FarmerDashboard({
           {activeTab === 'harvests' ? (
             <div>
               {myHarvests.length === 0 ? (
-                <div className="bg-white dark:bg-slate-900 text-center py-16 px-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm transition-all duration-300">
+                <div className="workspace-empty-state bg-white dark:bg-slate-900 text-center py-16 px-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm transition-all duration-300">
                   <div className="w-16 h-16 bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl"><span className="inline-flex items-center gap-1.5 align-middle"><IconWheat size={24} stroke={2} aria-hidden="true" className="inline-block shrink-0" /></span></div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">{lang === 'en' ? 'No Posted Harvests' : 'Walang Nakapost na Ani'}</h3>
                   <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
@@ -1546,7 +1546,7 @@ export default function FarmerDashboard({
                           type="button"
                           key={h.id}
                           onClick={() => openHarvestManager(h)}
-                          className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col hover:border-emerald-400 dark:hover:border-emerald-500 hover:-translate-y-0.5 transition-all duration-300 relative text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                          className="workspace-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col hover:border-emerald-400 dark:hover:border-emerald-500 hover:-translate-y-0.5 transition-all duration-300 relative text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500"
                           aria-label={`Manage ${h.cropType}`}
                         >
                         {/* Optional photo thumbnail if uploaded */}
@@ -1699,7 +1699,7 @@ export default function FarmerDashboard({
                 </button>
               </div>
               {myIncomingOffers.length === 0 ? (
-                <div className="bg-white dark:bg-slate-900 text-center py-16 px-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm transition-all duration-300">
+                <div className="workspace-empty-state bg-white dark:bg-slate-900 text-center py-16 px-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm transition-all duration-300">
                   <div className="w-16 h-16 bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl"><span className="inline-flex items-center gap-1.5 align-middle"><IconCoin size={24} stroke={2} aria-hidden="true" className="inline-block shrink-0" /></span></div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
                     {lang === 'en' ? 'No Buyer Offers Yet' : 'Wala Pang Offer Mula sa mga Buyer'}
@@ -1746,7 +1746,7 @@ export default function FarmerDashboard({
                             <motion.div
                               initial={{ opacity: 0, y: 10 }}
                               animate={{ opacity: 1, y: 0 }}
-                              className={`bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm flex flex-col justify-between transition-all duration-300 relative border ${
+                              className={`workspace-card bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm flex flex-col justify-between transition-all duration-300 relative border ${
                                 isTopRank 
                                   ? 'border-amber-400 dark:border-amber-500 ring-2 ring-amber-400/30 dark:ring-amber-500/20' 
                                   : 'border-slate-100 dark:border-slate-800'
@@ -2009,7 +2009,7 @@ export default function FarmerDashboard({
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="kawing-readable-modal bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl md:rounded-3xl w-full max-w-xl sm:max-w-360 shadow-2xl overflow-hidden max-h-[calc(100dvh-1rem)] md:max-h-[96vh] flex flex-col my-auto"
+            className="workspace-dialog kawing-readable-modal bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl md:rounded-3xl w-full max-w-xl sm:max-w-360 shadow-2xl overflow-hidden max-h-[calc(100dvh-1rem)] md:max-h-[96vh] flex flex-col my-auto"
           >
             <div className="px-5 py-3.5 flex items-center justify-between bg-blue-600 text-white shrink-0">
               <div className="flex items-center gap-2">
@@ -2409,7 +2409,7 @@ export default function FarmerDashboard({
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="kawing-readable-modal relative bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl md:rounded-3xl w-full max-w-xl sm:max-w-6xl shadow-2xl overflow-hidden max-h-[calc(100dvh-1rem)] md:max-h-[96vh] flex flex-col my-auto"
+            className="workspace-dialog kawing-readable-modal relative bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl md:rounded-3xl w-full max-w-xl sm:max-w-6xl shadow-2xl overflow-hidden max-h-[calc(100dvh-1rem)] md:max-h-[96vh] flex flex-col my-auto"
           >
             <div className="harvest-heading px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 bg-emerald-600 text-white shrink-0">
               <div className="flex min-w-0 items-center gap-2">
@@ -2447,7 +2447,7 @@ export default function FarmerDashboard({
             <form onSubmit={handlePostHarvestSubmit} className="post-harvest-form p-4 sm:p-5 space-y-3.5 text-left overflow-y-auto flex-1">
               
               {/* Harvest Information */}
-              <div className="post-harvest-information min-w-0 space-y-4 rounded-2xl border border-slate-200 p-4 dark:border-slate-700/70">
+              <div className="workspace-form-section post-harvest-information min-w-0 space-y-4 rounded-2xl border border-slate-200 p-4 dark:border-slate-700/70">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-[10px] font-extrabold text-slate-500 uppercase tracking-wider"><span className="inline-flex items-center gap-1.5 align-middle"><IconWheat size={16} stroke={2} aria-hidden="true" className="inline-block shrink-0" />{"Harvest Information"}</span></span>
                 </div>

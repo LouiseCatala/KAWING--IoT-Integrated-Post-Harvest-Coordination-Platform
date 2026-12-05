@@ -242,7 +242,7 @@ export default function AdminDashboard({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <Users className="w-4 h-4 shrink-0" />
-                <span className="truncate">{lang === 'en' ? 'Users Directory' : 'Listahan ng Users'}</span>
+                <span className="truncate"><span className="md:hidden">{lang === 'en' ? 'Users' : 'Users'}</span><span className="hidden md:inline">{lang === 'en' ? 'Users Directory' : 'Listahan ng Users'}</span></span>
               </div>
               {unreadUserDirectoryNotifications.length > 0 ? (
                 <span className="rounded-full bg-red-500 px-2 py-0.5 text-[9px] font-extrabold text-white shrink-0">
@@ -265,7 +265,7 @@ export default function AdminDashboard({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <CheckSquare className="w-4 h-4 shrink-0" />
-                <span className="truncate">{lang === 'en' ? 'Account Approvals' : 'Pag-apruba ng Account'}</span>
+                <span className="truncate"><span className="md:hidden">{lang === 'en' ? 'Approvals' : 'Apruba'}</span><span className="hidden md:inline">{lang === 'en' ? 'Account Approvals' : 'Pag-apruba ng Account'}</span></span>
               </div>
               {pendingUsers.length > 0 && (
                 <span className="bg-red-500 text-white text-[9px] px-2 py-0.5 rounded-full font-extrabold animate-bounce shrink-0">
@@ -287,7 +287,7 @@ export default function AdminDashboard({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <Sprout className="w-4 h-4 shrink-0" />
-                <span className="truncate">{lang === 'en' ? 'Harvest Records' : 'Talaan ng Ani'}</span>
+                <span className="truncate"><span className="md:hidden">{lang === 'en' ? 'Harvests' : 'Ani'}</span><span className="hidden md:inline">{lang === 'en' ? 'Harvest Records' : 'Talaan ng Ani'}</span></span>
                 {pageBadge('harvests')}
               </div>
             </button>
@@ -304,7 +304,7 @@ export default function AdminDashboard({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <Truck className="w-4 h-4 shrink-0" />
-                <span className="truncate">{lang === 'en' ? 'Service Requests' : 'Hiling na Serbisyo'}</span>
+                <span className="truncate"><span className="md:hidden">{lang === 'en' ? 'Requests' : 'Hiling'}</span><span className="hidden md:inline">{lang === 'en' ? 'Service Requests' : 'Hiling na Serbisyo'}</span></span>
                 {pageBadge('services')}
               </div>
               <span className="text-[10px] font-bold text-slate-400 shrink-0">{serviceRequests.length}</span>
@@ -322,7 +322,7 @@ export default function AdminDashboard({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <History className="w-4 h-4 shrink-0" />
-                <span className="truncate">{lang === 'en' ? 'Connections & Deals' : 'Koneksyon at Kasunduan'}</span>
+                <span className="truncate"><span className="md:hidden">{lang === 'en' ? 'Deals' : 'Deal'}</span><span className="hidden md:inline">{lang === 'en' ? 'Connections & Deals' : 'Koneksyon at Kasunduan'}</span></span>
                 {pageBadge('transactions')}
               </div>
             </button>
@@ -340,7 +340,7 @@ export default function AdminDashboard({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <BarChart3 className="w-4 h-4 shrink-0" />
-                <span className="truncate">{lang === 'en' ? 'Reports & Analytics' : 'Suri at Ulat'}</span>
+                <span className="truncate"><span className="md:hidden">{lang === 'en' ? 'Reports' : 'Ulat'}</span><span className="hidden md:inline">{lang === 'en' ? 'Reports & Analytics' : 'Suri at Ulat'}</span></span>
                 {pageBadge('reports')}
               </div>
             </button>

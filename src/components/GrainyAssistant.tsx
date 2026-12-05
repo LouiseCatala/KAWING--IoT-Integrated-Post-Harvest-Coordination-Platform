@@ -353,11 +353,11 @@ export default function GrainyAssistant({ user }: { user: UserAccount }) {
                       ))}
                     </div>
                   </div>
-                  {messages.map(message => <div key={message.id} className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed ${message.sender === 'user' ? 'ml-auto rounded-br-md bg-emerald-600 text-white' : 'rounded-bl-md border border-emerald-100 bg-white text-slate-700'}`}>
+                  {messages.map(message => <div key={message.id} className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-3 py-2.5 text-sm leading-snug ${message.sender === 'user' ? 'ml-auto rounded-br-md bg-emerald-600 text-white' : 'rounded-bl-md border border-emerald-100 bg-white text-slate-700'}`}>
                     {message.sender === 'grainy' && <div className="mb-1 text-[9px] font-black uppercase tracking-wider text-emerald-700">{message.source === 'local' ? 'KAWING Help ? AI unavailable' : message.source === 'faq' ? 'KAWING Help' : 'Grainy AI'}</div>}
                     <div>{message.text}</div>
                     {message.sender === 'grainy' && message.source !== 'faq' && (
-                      <button type="button" onClick={() => message.audioUrl ? void playFishAudio(message.audioUrl) : void retryVoice(message.id, message.text)} className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-100" aria-label={message.audioUrl ? "Replay Grainy's answer" : "Retry Grainy's voice"}>
+                      <button type="button" onClick={() => message.audioUrl ? void playFishAudio(message.audioUrl) : void retryVoice(message.id, message.text)} className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-100" aria-label={message.audioUrl ? "Replay Grainy's answer" : "Retry Grainy's voice"}>
                         <Volume2 className="h-3.5 w-3.5" /> {message.audioUrl ? 'Replay audio' : 'Retry voice'}
                       </button>
                     )}

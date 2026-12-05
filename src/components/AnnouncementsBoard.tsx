@@ -392,7 +392,7 @@ export default function AnnouncementsBoard({
             aria-modal="true"
             aria-labelledby="announcement-detail-title"
             onClick={(event) => event.stopPropagation()}
-            className="my-auto w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] md:max-h-[85vh] overflow-y-auto rounded-2xl md:rounded-3xl border border-slate-700 bg-white dark:bg-slate-900 shadow-2xl"
+            className="workspace-dialog my-auto w-full max-w-2xl max-h-[calc(100dvh-1.5rem)] md:max-h-[85vh] overflow-y-auto rounded-2xl md:rounded-3xl border border-slate-700 bg-white dark:bg-slate-900 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 p-5 sm:p-6">
               <div className="space-y-3">

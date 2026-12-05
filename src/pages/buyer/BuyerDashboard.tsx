@@ -611,7 +611,7 @@ export default function BuyerDashboard({
                   .map((o) => (
                   <div
                     key={o.id}
-                    className={`rounded-2xl border bg-white p-5 shadow-sm transition-all duration-300 dark:bg-slate-900 ${
+                    className={`workspace-card rounded-2xl border bg-white p-5 shadow-sm transition-all duration-300 dark:bg-slate-900 ${
                       o.status === 'accepted'
                         ? 'grid gap-5 border-emerald-200 dark:border-emerald-800/80 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]'
                         : `flex flex-col justify-between gap-5 md:flex-row md:items-center ${o.status === 'declined' || o.status === 'cancelled' ? 'border-red-100 dark:border-red-900/40' : 'border-slate-100 dark:border-slate-800'}`
@@ -746,7 +746,7 @@ export default function BuyerDashboard({
                       type="button"
                       onClick={() => setReviewServiceRequest(req)}
                       aria-label={`${lang === 'en' ? 'Review' : 'Suriin'} ${req.riceVariety || req.cropType} ${({ transport: 'transport', storage: 'storage', drying: 'drying', milling: 'milling', buyer: 'service' })[req.type]} request`}
-                      className="service-request-card group relative grid w-full cursor-pointer gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-50/40 hover:shadow-lg hover:shadow-emerald-900/5 active:translate-y-0 active:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-emerald-500 dark:hover:bg-emerald-950/20 dark:focus-visible:ring-offset-slate-950 sm:p-5 lg:grid-cols-[minmax(230px,1.5fr)_repeat(3,minmax(105px,0.7fr))_auto] lg:items-center lg:gap-6"
+                      className="workspace-card service-request-card group relative grid w-full cursor-pointer gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-50/40 hover:shadow-lg hover:shadow-emerald-900/5 active:translate-y-0 active:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-emerald-500 dark:hover:bg-emerald-950/20 dark:focus-visible:ring-offset-slate-950 sm:p-5 lg:grid-cols-[minmax(230px,1.5fr)_repeat(3,minmax(105px,0.7fr))_auto] lg:items-center lg:gap-6"
                     >
                       <div className="flex min-w-0 items-center gap-3">
                         <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${({ transport: 'bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300', storage: 'bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300', drying: 'bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300', milling: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300', buyer: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' })[req.type]}`}>
@@ -808,7 +808,7 @@ export default function BuyerDashboard({
             </div>
 
             {visibleServiceBookings.length === 0 ? (
-              <div className="rounded-3xl border border-slate-200 bg-white px-5 py-16 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="workspace-empty-state rounded-3xl border border-slate-200 bg-white px-5 py-16 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-cyan-50 text-cyan-600 dark:bg-cyan-950/40 dark:text-cyan-400">
                   <IconCalendar size={30} stroke={2} />
                 </div>
@@ -846,13 +846,13 @@ export default function BuyerDashboard({
                   const statusClass = request.status === 'pending'
                     ? 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
                     : request.status === 'matched'
-                      ? 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-300'
+                      ? 'border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-800/70 dark:bg-sky-950/40 dark:text-sky-300'
                       : request.status === 'completed'
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
-                        : 'border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300';
+                        : 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-800/70 dark:bg-rose-950/40 dark:text-rose-300';
 
                   return (
-                    <article key={request.id} className="service-booking-row flex min-w-0 flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 transition-colors hover:border-cyan-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-cyan-800">
+                    <article key={request.id} className="workspace-card service-booking-row flex min-w-0 flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 transition-colors hover:border-cyan-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-cyan-800">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-600 dark:bg-cyan-950/40 dark:text-cyan-400">
@@ -953,7 +953,7 @@ export default function BuyerDashboard({
               const myServices = (offeredServices || []).filter(s => s.providerEmail === user.email);
               if (myServices.length === 0) {
                 return (
-                  <div className="bg-white dark:bg-slate-900 text-center py-16 px-4 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
+                  <div className="workspace-empty-state bg-white dark:bg-slate-900 text-center py-16 px-4 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
                     <div className="w-16 h-16 bg-cyan-50 dark:bg-cyan-950/40 text-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl"><span className="inline-flex items-center gap-1.5 align-middle"><IconSettings size={28} stroke={2} aria-hidden="true" className="inline-block shrink-0" /></span></div>
                     <h3 className="text-base font-bold text-slate-900 dark:text-white">
                       {lang === 'en' ? 'No Posted Services Yet' : 'Wala Pa Akong Inalok na Serbisyo'}
@@ -979,7 +979,7 @@ export default function BuyerDashboard({
                   {myServices.map((s) => (
                     <div
                       key={s.id}
-                      className="min-w-0 overflow-hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col hover:border-blue-300 dark:hover:border-blue-700 transition-colors"
+                      className="workspace-card min-w-0 overflow-hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col hover:border-blue-300 dark:hover:border-blue-700 transition-colors"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-1">
@@ -1153,7 +1153,7 @@ export default function BuyerDashboard({
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="max-h-[calc(100dvh-1rem)] md:max-h-[96vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl md:rounded-3xl w-full max-w-xl sm:max-w-6xl shadow-2xl overflow-hidden my-auto flex flex-col"
+            className="workspace-dialog max-h-[calc(100dvh-1rem)] md:max-h-[96vh] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl md:rounded-3xl w-full max-w-xl sm:max-w-6xl shadow-2xl overflow-hidden my-auto flex flex-col"
           >
             <div className="px-6 py-4 flex items-center justify-between bg-cyan-600 dark:bg-cyan-700 text-white shrink-0">
               <div className="flex items-center gap-3">
@@ -1221,11 +1221,11 @@ export default function BuyerDashboard({
                 }
                 setShowPostServiceModal(false);
               }}
-              className="flex min-h-0 flex-1 flex-col"
+              className="workspace-form flex min-h-0 flex-1 flex-col"
             >
               <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4 md:p-6 lg:p-7">
               {/* Category Selector Cards */}
-              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-3 dark:border-slate-700 dark:bg-slate-950/35">
+              <div className="workspace-form-section rounded-2xl border border-slate-200 bg-slate-50/80 p-3 dark:border-slate-700 dark:bg-slate-950/35">
                 <div className="mb-2.5 flex items-center justify-between gap-3">
                 <label className="block text-xs font-black text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                   {lang === 'en' ? 'Step 1: Choose Service Category First' : 'Hakbang 1: Pumili Muna ng Kategorya ng Serbisyo'} <span className="text-red-500">*</span>
@@ -1302,7 +1302,7 @@ export default function BuyerDashboard({
                   initial={{ opacity: 0, y: 15, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ duration: 0.35, ease: 'easeOut' }}
-                  className="grid grid-cols-1 gap-5 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-950/25 md:p-5 lg:grid-cols-2"
+                  className="workspace-form-section grid grid-cols-1 gap-5 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-950/25 md:p-5 lg:grid-cols-2"
                 >
                   <div className="lg:col-span-2">
                     <div className="mb-3 flex items-center gap-2 border-b border-slate-200 pb-3 dark:border-slate-700">
@@ -1512,7 +1512,7 @@ export default function BuyerDashboard({
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl md:rounded-3xl w-full max-w-7xl shadow-2xl overflow-hidden my-auto max-h-[calc(100dvh-1.5rem)] md:max-h-[96vh] flex flex-col"
+            className="workspace-dialog bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl md:rounded-3xl w-full max-w-7xl shadow-2xl overflow-hidden my-auto max-h-[calc(100dvh-1.5rem)] md:max-h-[96vh] flex flex-col"
           >
             <div className="px-6 py-4 flex items-center justify-between bg-cyan-600 dark:bg-cyan-700 text-white shrink-0">
               <div className="flex items-center gap-3">

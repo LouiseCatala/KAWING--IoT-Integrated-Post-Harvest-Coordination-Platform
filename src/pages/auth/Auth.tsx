@@ -1129,7 +1129,7 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                 )}
 
                 {role === 'agricultural_business' && selectedLogisticsServices.includes('transport') && (
-                  <div className="rounded-2xl border border-cyan-500/30 bg-cyan-950/15 p-4 space-y-3">
+                  <div className="workspace-form-section rounded-2xl border border-cyan-500/30 bg-cyan-950/15 p-4 space-y-3">
                     <h5 className="text-sm font-extrabold text-cyan-800 dark:text-cyan-300"><span className="inline-flex items-center gap-1.5 align-middle"><IconTruck size={24} stroke={2} aria-hidden="true" className="inline-block shrink-0" />{"Trucking Requirements"}</span></h5>
                     <RegistrationTypeField value={vehicleType} onChange={setVehicleType} options={EQUIPMENT_OPTIONS.transport} label={lang === 'en' ? 'Truck Type' : 'Uri ng Truck'} lang={lang} />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1141,7 +1141,7 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                 )}
 
                 {role === 'agricultural_business' && selectedLogisticsServices.includes('storage') && (
-                  <div className="rounded-2xl border border-violet-500/30 bg-violet-950/15 p-4 space-y-3">
+                  <div className="workspace-form-section rounded-2xl border border-violet-500/30 bg-violet-950/15 p-4 space-y-3">
                     <h5 className="text-sm font-extrabold text-violet-800 dark:text-violet-300"><span className="inline-flex items-center gap-1.5 align-middle"><IconPackage size={24} stroke={2} aria-hidden="true" className="inline-block shrink-0" />{"Storage Requirements"}</span></h5>
                     <RegistrationTypeField value={storageType} onChange={setStorageType} options={EQUIPMENT_OPTIONS.storage} label={lang === 'en' ? 'Storage Type' : 'Uri ng Imbakan'} lang={lang} />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1154,7 +1154,7 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                 )}
 
                 {role === 'agricultural_business' && selectedLogisticsServices.includes('drying') && (
-                  <div className="rounded-2xl border border-amber-500/30 bg-amber-950/15 p-4 space-y-3">
+                  <div className="workspace-form-section rounded-2xl border border-amber-500/30 bg-amber-950/15 p-4 space-y-3">
                     <h5 className="text-sm font-extrabold text-amber-700 dark:text-amber-300"><span className="inline-flex items-center gap-1.5 align-middle"><IconWind size={24} stroke={2} aria-hidden="true" className="inline-block shrink-0" />{"Drying Requirements"}</span></h5>
                     <RegistrationTypeField value={dryerType} onChange={setDryerType} options={EQUIPMENT_OPTIONS.drying} label={lang === 'en' ? 'Dryer Type' : 'Uri ng Patuyuan'} lang={lang} />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1167,7 +1167,7 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                 )}
 
                 {role === 'agricultural_business' && selectedLogisticsServices.includes('milling') && (
-                  <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/15 p-4 space-y-3">
+                  <div className="workspace-form-section rounded-2xl border border-emerald-500/30 bg-emerald-950/15 p-4 space-y-3">
                     <h5 className="text-sm font-extrabold text-emerald-700 dark:text-emerald-300"><span className="inline-flex items-center gap-1.5 align-middle"><IconWheat size={24} stroke={2} aria-hidden="true" className="inline-block shrink-0" />{"Milling Requirements"}</span></h5>
                     <RegistrationTypeField value={millType} onChange={setMillType} options={EQUIPMENT_OPTIONS.milling} label={lang === 'en' ? 'Mill Type' : 'Uri ng Gilingan'} lang={lang} />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1399,7 +1399,7 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
             aria-modal="true"
             aria-labelledby="registration-summary-title"
             onClick={(event) => event.stopPropagation()}
-            className="my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-emerald-500/30 bg-white text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-white md:rounded-3xl"
+            className="workspace-dialog my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-emerald-500/30 bg-white text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-white md:rounded-3xl"
           >
             <div className="shrink-0 bg-gradient-to-r from-emerald-700 to-teal-600 px-5 py-5 text-white sm:px-7">
               <button type="button" aria-label={lang === 'en' ? 'Close popup' : 'Isara ang popup'} onClick={() => setShowRegistrationSummary(false)} className="float-right relative z-10 flex h-9 w-9 items-center justify-center rounded-full text-xl hover:bg-slate-500/20">&times;</button>
