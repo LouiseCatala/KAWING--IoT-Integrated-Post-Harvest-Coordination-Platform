@@ -419,6 +419,27 @@ textarea {
   box-shadow: none;
 }
 
+#auth-page .auth-role-card {
+  transition: border-color 180ms ease-out, background-color 180ms ease-out, transform 180ms ease-out;
+}
+
+#auth-page .auth-role-card:hover {
+  transform: translateY(-2px);
+}
+
+#auth-page .auth-role-image {
+  object-position: center 18%;
+}
+
+@media (max-width: 639px) {
+  #auth-page .auth-role-image { object-position: center 30%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #auth-page .auth-role-card { transition: none; }
+  #auth-page .auth-role-card:hover { transform: none; }
+}
+
 #auth-page .auth-panel .text-\[9px\],
 #auth-page .auth-panel .text-\[10px\],
 #auth-page .auth-panel .text-\[11px\] {
@@ -1442,7 +1463,7 @@ html:not(.dark) .admin-dashboard-shell .dashboard-main ::selection {
   .price-offer-tabs > button { min-height: 2rem; gap: 0.25rem; padding: 0.125rem; font-size: 0.6875rem; line-height: 1.1; }
   .price-offer-tabs > button > svg { width: 0.875rem; height: 0.875rem; flex-shrink: 0; }
   .service-request-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.125rem; padding: 0.1875rem; }
-  .service-request-tabs > button { min-height: 2.25rem; gap: 0.125rem; padding: 0.1875rem; font-size: 0.625rem; line-height: 1.1; }
+  .service-request-tabs > button { min-height: 2.25rem; gap: 0.125rem; padding: 0.1875rem; font-size: 0.6875rem; line-height: 1.1; }
   .service-request-tabs > button > svg { width: 0.875rem; height: 0.875rem; flex-shrink: 0; }
   .service-request-tabs > button > span:nth-of-type(1) { min-width: 0; }
   .service-request-tabs > button > span:nth-of-type(2) { padding-inline: 0.25rem; }

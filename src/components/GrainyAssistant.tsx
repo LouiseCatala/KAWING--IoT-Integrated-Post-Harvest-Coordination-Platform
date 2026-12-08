@@ -366,7 +366,7 @@ export default function GrainyAssistant({ user }: { user: UserAccount }) {
                   <div ref={chatEndRef} aria-hidden="true" />
                 </div>
                 <form onSubmit={send} className="flex gap-2 border-t border-emerald-100 bg-white p-3">
-                  <input value={prompt} onChange={event => setPrompt(event.target.value)} placeholder={lang === 'en' ? 'Type a custom question…' : 'I-type ang iyong tanong…'} className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 caret-emerald-600 outline-none placeholder:text-slate-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" />
+                  <input value={prompt} onChange={event => setPrompt(event.target.value)} placeholder={lang === 'en' ? 'Ask Grainy a question…' : 'Magtanong kay Grainy…'} className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 caret-emerald-600 outline-none placeholder:text-slate-500 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" />
                   <button type="submit" disabled={!prompt.trim() || loading} className="rounded-xl bg-emerald-600 p-3 text-white disabled:opacity-40" aria-label="Send question"><Send className="h-4 w-4" /></button>
                 </form>
               </>

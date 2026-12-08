@@ -8,8 +8,6 @@ return [
     'db_password' => 'REPLACE_WITH_A_STRONG_PASSWORD',
     'iot_api_key' => 'REPLACE_WITH_A_LONG_RANDOM_KEY',
     'app_url' => 'https://your-domain.example',
-    'google_client_id' => '',
-    'google_client_secret' => '',
     'admin_api_key' => 'REPLACE_WITH_A_DIFFERENT_LONG_RANDOM_KEY',
     'kiosk_device_id' => '',
     'gemini_api_key' => 'REPLACE_WITH_GEMINI_API_KEY',

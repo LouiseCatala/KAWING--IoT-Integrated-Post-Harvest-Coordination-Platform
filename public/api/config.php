@@ -63,8 +63,6 @@ $dbName = (string) $readSetting('db_name', 'DB_NAME', 'kawing');
 $dbUser = (string) $readSetting('db_user', 'DB_USER', 'root');
 $dbPassword = (string) $readSetting('db_password', 'DB_PASSWORD', '');
 $iotApiKey = (string) $readSetting('iot_api_key', 'IOT_API_KEY', '');
-$googleClientId = (string) $readSetting('google_client_id', 'GOOGLE_CLIENT_ID', '');
-$googleClientSecret = (string) $readSetting('google_client_secret', 'GOOGLE_CLIENT_SECRET', '');
 $appUrl = rtrim((string) $readSetting('app_url', 'APP_URL', ''), '/');
 $sseEnabled = filter_var($readSetting('sse_enabled', 'KAWING_SSE_ENABLED', PHP_SAPI !== 'cli-server'), FILTER_VALIDATE_BOOL);
 $adminApiKey = (string) $readSetting('admin_api_key', 'ADMIN_API_KEY', '');

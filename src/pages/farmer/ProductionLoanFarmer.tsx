@@ -421,7 +421,7 @@ export default function ProductionLoanFarmer({
             <div className="workspace-empty-state p-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
               <FileText className="w-12 h-12 text-slate-300 dark:text-slate-700 mx-auto" />
               <h3 className="text-base font-bold text-slate-700 dark:text-slate-300">
-                {lang === 'en' ? 'No Loan Requests Found' : 'Walang Nahanap na Hiling na Pautang'}
+                {lang === 'en' ? 'No loan requests yet' : 'Wala pang hiling na pautang'}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 {lang === 'en'

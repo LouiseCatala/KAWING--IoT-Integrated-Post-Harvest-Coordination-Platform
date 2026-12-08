@@ -8,6 +8,7 @@ import RatingSummary from './RatingSummary';
 import { getContactNumbers, normalizeAdditionalContactNumbers } from '../lib/contactDetails';
 import { isValidMobileNumber, normalizeMobileNumber } from '../lib/phoneNumber';
 import { getBusinessCapability } from '../lib/businessCapabilities';
+import { defaultProfileAvatar } from '../lib/profileAvatar';
 
 function RegistrationDetail({ label, value }: { label: string; value: string }) {
   return <div className="min-w-0 rounded-xl border border-slate-200/60 bg-slate-50 p-3 dark:border-slate-700/60 dark:bg-slate-800/40">
@@ -179,8 +180,8 @@ export default function UserProfileModal({
           {/* User Header Badge & Avatar */}
           <div className="flex flex-wrap items-center gap-4 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-100 dark:border-slate-800">
             <div className="relative shrink-0">
-              {avatarUrl && !avatarFailed ? <img
-                src={avatarUrl}
+              {(avatarUrl || defaultProfileAvatar(user.role)) && !avatarFailed ? <img
+                src={avatarUrl || defaultProfileAvatar(user.role)}
                 alt={user.name}
                 className="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-500 shadow-sm"
                 onError={() => setAvatarFailed(true)}
@@ -446,9 +447,9 @@ export default function UserProfileModal({
                   <span className="text-slate-400 font-normal text-xs lowercase">({lang === 'en' ? 'optional' : 'opsyonal'})</span>
                 </label>
                 <div className="flex items-center gap-3">
-                  {avatarUrl && !avatarFailed && (
+                  {(avatarUrl || defaultProfileAvatar(user.role)) && !avatarFailed && (
                     <img
-                      src={avatarUrl}
+                      src={avatarUrl || defaultProfileAvatar(user.role)}
                       alt="Avatar preview"
                       onError={() => setAvatarFailed(true)}
                       className="w-12 h-12 rounded-xl object-cover border border-slate-200 dark:border-slate-700 shrink-0"

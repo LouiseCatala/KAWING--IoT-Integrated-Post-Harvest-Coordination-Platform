@@ -8,8 +8,6 @@ return [
     'db_password' => '',
     'iot_api_key' => 'local-palaysense-key',
     'app_url' => 'http://localhost:3000',
-    'google_client_id' => '',
-    'google_client_secret' => '',
     'admin_api_key' => 'replace-with-a-long-random-admin-key',
     'fish_audio_api_key' => '',
     'fish_audio_reference_id' => 'ad5685d84b4d4e9d8fd74ff3b12b30b2',

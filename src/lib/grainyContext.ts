@@ -7,7 +7,7 @@ const aliases: Record<string, string> = {
   ani: 'harvest', harvests: 'harvest', bidding: 'bid', bids: 'bid', presyo: 'price',
   offers: 'offer', alok: 'offer', hauling: 'transport', truck: 'transport', trucking: 'transport',
   dryer: 'drying', patuyuan: 'drying', patuyo: 'drying', gilingan: 'milling', imbakan: 'storage',
-  rehistro: 'registration', register: 'registration', gmail: 'google', notifications: 'notification',
+  rehistro: 'registration', register: 'registration', gmail: 'email', notifications: 'notification',
 };
 const stop = new Set('what are the is of a an how do i my to for in on and it this that can please about ang ng mga ako ko ba po paano ano saan'.split(' '));
 const tokens = (text: string) => new Set((text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).map(t => aliases[t] || t).filter(t => !stop.has(t) && t.length > 1));

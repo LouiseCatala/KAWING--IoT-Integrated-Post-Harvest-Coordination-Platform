@@ -10,6 +10,7 @@ import UserProfileModal from './UserProfileModal';
 import ThemeToggle from './ThemeToggle';
 import { takeEmailConsentPrompt } from '../lib/emailConsentPrompt';
 import { notificationDestination } from '../lib/notificationRouting';
+import { profileAvatar } from '../lib/profileAvatar';
 
 export interface SidebarTabItem {
   id: string;
@@ -235,8 +236,8 @@ export default function Sidebar({
           title={lang === 'en' ? 'Open Profile Settings' : 'Buksan ang Profile'}
         >
           <div className="sidebar-profile-avatar relative w-8 h-8 rounded-lg overflow-hidden bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0 border border-emerald-500">
-            {user.avatarUrl ? (
-              <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+            {profileAvatar(user) ? (
+              <img src={profileAvatar(user)} alt={user.name} className="w-full h-full object-cover" />
             ) : (
               <span>{user.name.charAt(0).toUpperCase()}</span>
             )}

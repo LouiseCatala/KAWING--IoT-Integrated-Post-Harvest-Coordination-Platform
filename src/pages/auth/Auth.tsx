@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import riceFieldBackground from '../../assets/images/rice_field_bg_1783944116925.jpg';
 import kawingLogo from '../../assets/images/kawing_logo_new_1784129186773.jpg';
 import { motion, useReducedMotion } from 'motion/react';
+import { defaultProfileAvatar } from '../../lib/profileAvatar';
 import { BusinessCapability, LogisticsServiceType, UserAccount, UserRole } from '../../types';
 import { Leaf, ShieldAlert, Globe, User, Lock, Phone, MapPin, Mail, Upload, CheckCircle, Briefcase, Eye, EyeOff, Check, Circle, AlertCircle, FileText, ArrowLeft, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -114,12 +115,6 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
     if (!isLogin && errorMsg && !showRegistrationSummary) scrollToRegistrationError();
   }, [errorMsg, isLogin, showRegistrationSummary]);
 
-  // Google Auth State
-  const [showGoogleModal, setShowGoogleModal] = useState(false);
-  const [customGoogleName, setCustomGoogleName] = useState('');
-  const [customGoogleEmail, setCustomGoogleEmail] = useState('');
-  const [isCustomGoogleInput, setIsCustomGoogleInput] = useState(false);
-
   // Inline login CAPTCHA state
   const [captchaVerified, setCaptchaVerified] = useState(false);
   const [captchaColorIndex, setCaptchaColorIndex] = useState(() => Math.floor(Math.random() * CAPTCHA_COLORS.length));
@@ -154,92 +149,6 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
     setName('');
     setPassword('');
     setConfirmPassword('');
-  };
-
-  // Listen for OAuth popup response message
-  useEffect(() => {
-    const handleMessage = (event: MessageEvent) => {
-      if (event.origin !== window.location.origin) return;
-      if (event.data?.type === 'GOOGLE_AUTH_SUCCESS' && event.data?.user) {
-        const { name, email } = event.data.user;
-        handleGoogleAccountSelect(name || 'Google User', email || 'google_user@gmail.com');
-      }
-    };
-    window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
-  }, [registeredUsers]);
-
-  const handleStartGoogleAuth = async () => {
-    try {
-      const res = await fetch('/api/auth/google/url');
-      const data = await res.json();
-      if (data.configured && data.url) {
-        const width = 500;
-        const height = 650;
-        const left = window.screenX + (window.innerWidth - width) / 2;
-        const top = window.screenY + (window.innerHeight - height) / 2;
-        window.open(
-          data.url,
-          'google_oauth_popup',
-          `width=${width},height=${height},top=${top},left=${left},status=no,menubar=no,toolbar=no`
-        );
-      } else {
-        setErrorMsg(data.error || 'Google authentication is not configured. Please use your username and password.');
-      }
-    } catch (err) {
-      console.error('Failed to initialize Google OAuth:', err);
-      setErrorMsg('Google authentication is currently unavailable. Please use your username and password.');
-    }
-  };
-
-  // Google Authentication Account Handler
-  const handleGoogleAccountSelect = (selectedName: string, selectedEmail: string) => {
-    setShowGoogleModal(false);
-    setErrorMsg('');
-    setSuccessMsg('');
-
-    // Search registeredUsers by email or name
-    const existingUser = registeredUsers.find(
-      u => (u.email && u.email.toLowerCase() === selectedEmail.toLowerCase()) ||
-           (u.name && u.name.toLowerCase() === selectedName.toLowerCase())
-    );
-
-    if (existingUser) {
-      if (existingUser.isApproved === false) {
-        clearLoginCredentials();
-        setErrorMsg(
-          lang === 'en'
-            ? 'This Google account (' + selectedEmail + ') is registered and waiting for approval. You can sign in after an administrator approves it.'
-            : 'Ang Google account (' + selectedEmail + ') ay nakarehistro na, ngunit naghihintay pa ng approval mula sa Admin. Mangyaring maghintay ng beripikasyon.'
-        );
-      } else {
-        setSuccessMsg(
-          lang === 'en'
-            ? 'Google Authentication Successful! Logging in as ' + existingUser.name + '...'
-            : 'Matagumpay ang Google Authentication! Naglo-login bilang ' + existingUser.name + '...'
-        );
-        setTimeout(() => {
-          void fetch('/api/auth/me', { credentials: 'include' })
-            .then(response => response.ok ? response.json() : Promise.reject(new Error('Google session was not established')))
-            .then(data => onAuthSuccess(data.user as UserAccount))
-            .catch(() => setErrorMsg(
-              lang === 'en'
-                ? 'Google was verified, but this KAWING account could not be authenticated.'
-                : 'Na-verify ang Google, ngunit hindi ma-authenticate ang KAWING account na ito.'
-            ));
-        }, 600);
-      }
-    } else {
-      // User is NOT registered yet -> Pre-fill registration form
-      setIsLogin(false);
-      setName(selectedName);
-      setEmail(selectedEmail);
-      setSuccessMsg(
-        lang === 'en'
-            ? 'Google Account (' + selectedEmail + ') connected! Please choose your role and complete the required details below to submit for Admin approval.'
-            : 'Naka-connect na ang Google Account (' + selectedEmail + ')! Pakipili ang iyong papel at kumpletuhin ang mga detalye sa ibaba upang maisumite sa Admin approval.'
-      );
-    }
   };
 
   // File Upload states (Stores filename & base64 preview data)
@@ -852,7 +761,7 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                   autoComplete={isLogin ? 'off' : 'username'}
                   data-lpignore={isLogin ? 'true' : undefined}
                   data-1p-ignore={isLogin ? 'true' : undefined}
-                  placeholder={role === 'agricultural_business' && !isLogin ? 'e.g. Bayanihan Logistics' : 'e.g. juancruz26'}
+                  placeholder={role === 'agricultural_business' && !isLogin ? (lang === 'en' ? 'e.g. Bayanihan Logistics' : 'hal. Bayanihan Logistics') : (lang === 'en' ? 'e.g. juancruz26' : 'hal. juancruz26')}
                   className="block w-full pl-10 pr-3 py-2.5 border border-slate-250 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:bg-slate-800 dark:text-white text-sm transition-all"
                 />
               </div>
@@ -1020,7 +929,7 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                   <div className="space-y-3">
                     <div className="space-y-1">
                     <label className="block text-xs font-bold text-slate-600 dark:text-slate-400">{lang === 'en' ? 'RSBSA Number' : 'Numero ng RSBSA'} <span className="text-red-500">*</span></label>
-                    <input required value={rsbsaNumber} onChange={(e) => setRsbsaNumber(e.target.value)} placeholder="e.g. 03-01-02-123456" className="block w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" />
+                    <input required value={rsbsaNumber} onChange={(e) => setRsbsaNumber(e.target.value)} placeholder={lang === 'en' ? 'e.g. 03-01-02-123456' : 'hal. 03-01-02-123456'} className="block w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" />
                     </div>
                     <div className="space-y-1">
                       <label htmlFor="registration-palaysense-id" className="block text-xs font-bold text-slate-600 dark:text-slate-400">PalaySense ID <span className="text-red-500">*</span></label>
@@ -1039,7 +948,7 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       autoComplete="name"
-                      placeholder="e.g. Juan Dela Cruz"
+                      placeholder={lang === 'en' ? 'e.g. Juan Dela Cruz' : 'hal. Juan Dela Cruz'}
                       className="block w-full px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs"
                     />
                     <p className="text-[10px] text-slate-500">{lang === 'en' ? 'Use the same full name shown on your submitted identification.' : 'Gamitin ang buong pangalang nakasaad sa iyong isinumiteng ID.'}</p>
@@ -1049,10 +958,10 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                 {role === 'agricultural_business' && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-900/40 p-4">
                     {[
-                      ['Contact-person Full Name', contactPersonName, setContactPersonName, 'e.g. Maria Santos'],
-                      ['Legal Company Name', legalCompanyName, setLegalCompanyName, 'Registered business name'],
-                      ...(selectedLogisticsServices.length > 0 ? [['Service Coverage Area', serviceCoverageArea, setServiceCoverageArea, 'e.g. Pampanga and Tarlac']] : []),
-                      ['Operating Address', operatingAddress, setOperatingAddress, 'Complete business address'],
+                      [lang === 'en' ? 'Contact-person Full Name' : 'Buong Pangalan ng Contact Person', contactPersonName, setContactPersonName, lang === 'en' ? 'e.g. Maria Santos' : 'hal. Maria Santos'],
+                      [lang === 'en' ? 'Legal Company Name' : 'Rehistradong Pangalan ng Kumpanya', legalCompanyName, setLegalCompanyName, lang === 'en' ? 'Registered business name' : 'Rehistradong pangalan ng negosyo'],
+                      ...(selectedLogisticsServices.length > 0 ? [[lang === 'en' ? 'Service Coverage Area' : 'Lugar na Saklaw ng Serbisyo', serviceCoverageArea, setServiceCoverageArea, lang === 'en' ? 'e.g. Pampanga and Tarlac' : 'hal. Pampanga at Tarlac']] : []),
+                      [lang === 'en' ? 'Operating Address' : 'Adres ng Operasyon', operatingAddress, setOperatingAddress, lang === 'en' ? 'Complete business address' : 'Kumpletong adres ng negosyo'],
                     ].map(([label, value, setter, placeholder]) => (
                       <div className="space-y-1" key={label as string}>
                         <label className="block text-xs font-bold text-slate-600 dark:text-slate-400">{label as string} <span className="text-red-500">*</span></label>
@@ -1077,7 +986,7 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="e.g. juan@example.com"
+                      placeholder={lang === 'en' ? 'e.g. juan@example.com' : 'hal. juan@example.com'}
                       className="block w-full pl-10 pr-3 py-2 border border-slate-250 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:bg-slate-800 dark:text-white text-xs"
                     />
                   </div>
@@ -1099,7 +1008,7 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                         required
                         value={contactNumber}
                         onChange={(e) => setContactNumber(e.target.value.replace(/[\s-]/g, ''))}
-                        placeholder="e.g. 0917-123-4567"
+                        placeholder={lang === 'en' ? 'e.g. 0917-123-4567' : 'hal. 0917-123-4567'}
                         className="block w-full pl-10 pr-3 py-2 border border-slate-250 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:bg-slate-800 dark:text-white text-xs"
                       />
                     </div>
@@ -1121,7 +1030,7 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                         required
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
-                        placeholder="e.g. Brgy. San Juan, Cabanatuan, Nueva Ecija"
+                        placeholder={lang === 'en' ? 'e.g. Brgy. San Juan, Cabanatuan, Nueva Ecija' : 'hal. Brgy. San Juan, Cabanatuan, Nueva Ecija'}
                         className="block w-full pl-10 pr-3 py-2 border border-slate-250 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:bg-slate-800 dark:text-white text-xs"
                       />
                     </div>
@@ -1133,7 +1042,7 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                     <h5 className="text-sm font-extrabold text-cyan-800 dark:text-cyan-300"><span className="inline-flex items-center gap-1.5 align-middle"><IconTruck size={24} stroke={2} aria-hidden="true" className="inline-block shrink-0" />{"Trucking Requirements"}</span></h5>
                     <RegistrationTypeField value={vehicleType} onChange={setVehicleType} options={EQUIPMENT_OPTIONS.transport} label={lang === 'en' ? 'Truck Type' : 'Uri ng Truck'} lang={lang} />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {[[lang === 'en' ? 'Plate Number' : 'Plaka ng Sasakyan', plateNumber, setPlateNumber, 'e.g. ABC 1234'], [lang === 'en' ? 'Carrying Capacity' : 'Kakayahang Magdala', carryingCapacity, setCarryingCapacity, 'e.g. 8,000 kg']].map(([label, value, setter, placeholder]) => <div className="space-y-1" key={label as string}><label className="text-xs font-bold text-slate-700 dark:text-slate-300">{label as string} <span className="text-red-500">*</span></label><input required value={value as string} onChange={(e) => (setter as React.Dispatch<React.SetStateAction<string>>)(e.target.value)} placeholder={placeholder as string} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-cyan-500 outline-none" /></div>)}
+                      {[[lang === 'en' ? 'Plate Number' : 'Plaka ng Sasakyan', plateNumber, setPlateNumber, lang === 'en' ? 'e.g. ABC 1234' : 'hal. ABC 1234'], [lang === 'en' ? 'Carrying Capacity' : 'Kakayahang Magdala', carryingCapacity, setCarryingCapacity, lang === 'en' ? 'e.g. 8,000 kg' : 'hal. 8,000 kg']].map(([label, value, setter, placeholder]) => <div className="space-y-1" key={label as string}><label className="text-xs font-bold text-slate-700 dark:text-slate-300">{label as string} <span className="text-red-500">*</span></label><input required value={value as string} onChange={(e) => (setter as React.Dispatch<React.SetStateAction<string>>)(e.target.value)} placeholder={placeholder as string} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs focus:ring-2 focus:ring-cyan-500 outline-none" /></div>)}
                     </div>
                     {!isKioskRegistration && <><input id="transport-orcr" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required={!uploadedDocs.transportOrCr} onChange={(e) => handleFileChange(e, 'transportOrCr')} className="hidden" />
                     <label htmlFor="transport-orcr" className="flex justify-center px-3 py-2 rounded-xl border border-dashed border-cyan-500/50 text-xs font-bold text-cyan-800 dark:text-cyan-300 cursor-pointer"><Upload className="w-4 h-4 mr-2" />{uploadedDocs.transportOrCr ? `OR/CR uploaded: ${uploadedDocs.transportOrCr}` : 'Upload OR/CR image *'}</label></>}
@@ -1145,8 +1054,8 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                     <h5 className="text-sm font-extrabold text-violet-800 dark:text-violet-300"><span className="inline-flex items-center gap-1.5 align-middle"><IconPackage size={24} stroke={2} aria-hidden="true" className="inline-block shrink-0" />{"Storage Requirements"}</span></h5>
                     <RegistrationTypeField value={storageType} onChange={setStorageType} options={EQUIPMENT_OPTIONS.storage} label={lang === 'en' ? 'Storage Type' : 'Uri ng Imbakan'} lang={lang} />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <label className="min-w-0 space-y-1 text-xs font-bold text-slate-700 dark:text-slate-300"><span className="block">{lang === 'en' ? 'Storage Capacity' : 'Kapasidad ng Imbakan'} <span className="text-red-500">*</span></span><input required value={storageCapacity} onChange={(e) => setStorageCapacity(e.target.value)} placeholder="e.g. 5,000 sacks" className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" /></label>
-                      <label className="min-w-0 space-y-1 text-xs font-bold text-slate-700 dark:text-slate-300"><span className="block">{lang === 'en' ? 'Facility Location' : 'Lokasyon ng Pasilidad'} <span className="text-red-500">*</span></span><input required value={storageFacilityLocation} onChange={(e) => setStorageFacilityLocation(e.target.value)} placeholder="Complete facility location" className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" /></label>
+                      <label className="min-w-0 space-y-1 text-xs font-bold text-slate-700 dark:text-slate-300"><span className="block">{lang === 'en' ? 'Storage Capacity' : 'Kapasidad ng Imbakan'} <span className="text-red-500">*</span></span><input required value={storageCapacity} onChange={(e) => setStorageCapacity(e.target.value)} placeholder={lang === 'en' ? 'e.g. 5,000 sacks' : 'hal. 5,000 sako'} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" /></label>
+                      <label className="min-w-0 space-y-1 text-xs font-bold text-slate-700 dark:text-slate-300"><span className="block">{lang === 'en' ? 'Facility Location' : 'Lokasyon ng Pasilidad'} <span className="text-red-500">*</span></span><input required value={storageFacilityLocation} onChange={(e) => setStorageFacilityLocation(e.target.value)} placeholder={lang === 'en' ? 'Complete facility location' : 'Kumpletong lokasyon ng pasilidad'} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" /></label>
                     </div>
                     {!isKioskRegistration && <><input id="storage-proof" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" required={!uploadedDocs.storageProof} onChange={(e) => handleFileChange(e, 'storageProof')} className="hidden" />
                     <label htmlFor="storage-proof" className="flex justify-center px-3 py-2 rounded-xl border border-dashed border-violet-500/50 text-xs font-bold text-violet-800 dark:text-violet-300 cursor-pointer"><Upload className="w-4 h-4 mr-2" />{uploadedDocs.storageProof ? `Proof uploaded: ${uploadedDocs.storageProof}` : 'Upload proof of ownership/management *'}</label></>}
@@ -1158,8 +1067,8 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                     <h5 className="text-sm font-extrabold text-amber-700 dark:text-amber-300"><span className="inline-flex items-center gap-1.5 align-middle"><IconWind size={24} stroke={2} aria-hidden="true" className="inline-block shrink-0" />{"Drying Requirements"}</span></h5>
                     <RegistrationTypeField value={dryerType} onChange={setDryerType} options={EQUIPMENT_OPTIONS.drying} label={lang === 'en' ? 'Dryer Type' : 'Uri ng Patuyuan'} lang={lang} />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <label className="min-w-0 space-y-1 text-xs font-bold text-slate-700 dark:text-slate-300"><span className="block">{lang === 'en' ? 'Batch Capacity' : 'Kapasidad ng Batch'} <span className="text-red-500">*</span></span><input required value={dryingBatchCapacity} onChange={(e) => setDryingBatchCapacity(e.target.value)} placeholder="e.g. 5,000 kg" className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" /></label>
-                      <label className="min-w-0 space-y-1 text-xs font-bold text-slate-700 dark:text-slate-300"><span className="block">{lang === 'en' ? 'Facility Location' : 'Lokasyon ng Pasilidad'} <span className="text-red-500">*</span></span><input required value={dryingFacilityLocation} onChange={(e) => setDryingFacilityLocation(e.target.value)} placeholder="Facility location" className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" /></label>
+                      <label className="min-w-0 space-y-1 text-xs font-bold text-slate-700 dark:text-slate-300"><span className="block">{lang === 'en' ? 'Batch Capacity' : 'Kapasidad ng Batch'} <span className="text-red-500">*</span></span><input required value={dryingBatchCapacity} onChange={(e) => setDryingBatchCapacity(e.target.value)} placeholder={lang === 'en' ? 'e.g. 5,000 kg' : 'hal. 5,000 kg'} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" /></label>
+                      <label className="min-w-0 space-y-1 text-xs font-bold text-slate-700 dark:text-slate-300"><span className="block">{lang === 'en' ? 'Facility Location' : 'Lokasyon ng Pasilidad'} <span className="text-red-500">*</span></span><input required value={dryingFacilityLocation} onChange={(e) => setDryingFacilityLocation(e.target.value)} placeholder={lang === 'en' ? 'Facility location' : 'Lokasyon ng pasilidad'} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" /></label>
                     </div>
                     {!isKioskRegistration && <><input id="drying-proof" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" required={!uploadedDocs.dryingProof} onChange={(e) => handleFileChange(e, 'dryingProof')} className="hidden" />
                     <label htmlFor="drying-proof" className="flex justify-center px-3 py-2 rounded-xl border border-dashed border-amber-500/50 text-xs font-bold text-amber-700 dark:text-amber-300 cursor-pointer"><Upload className="w-4 h-4 mr-2" />{uploadedDocs.dryingProof ? `Proof uploaded: ${uploadedDocs.dryingProof}` : 'Upload proof of ownership/management *'}</label></>}
@@ -1171,8 +1080,8 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                     <h5 className="text-sm font-extrabold text-emerald-700 dark:text-emerald-300"><span className="inline-flex items-center gap-1.5 align-middle"><IconWheat size={24} stroke={2} aria-hidden="true" className="inline-block shrink-0" />{"Milling Requirements"}</span></h5>
                     <RegistrationTypeField value={millType} onChange={setMillType} options={EQUIPMENT_OPTIONS.milling} label={lang === 'en' ? 'Mill Type' : 'Uri ng Gilingan'} lang={lang} />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <label className="min-w-0 space-y-1 text-xs font-bold text-slate-700 dark:text-slate-300"><span className="block">{lang === 'en' ? 'Milling Capacity' : 'Kapasidad ng Paggiling'} <span className="text-red-500">*</span></span><input required value={millingCapacity} onChange={(e) => setMillingCapacity(e.target.value)} placeholder="e.g. kg/hour" className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" /></label>
-                      <label className="min-w-0 space-y-1 text-xs font-bold text-slate-700 dark:text-slate-300"><span className="block">{lang === 'en' ? 'Facility Location' : 'Lokasyon ng Pasilidad'} <span className="text-red-500">*</span></span><input required value={millingFacilityLocation} onChange={(e) => setMillingFacilityLocation(e.target.value)} placeholder="Complete facility location" className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" /></label>
+                      <label className="min-w-0 space-y-1 text-xs font-bold text-slate-700 dark:text-slate-300"><span className="block">{lang === 'en' ? 'Milling Capacity' : 'Kapasidad ng Paggiling'} <span className="text-red-500">*</span></span><input required value={millingCapacity} onChange={(e) => setMillingCapacity(e.target.value)} placeholder={lang === 'en' ? 'e.g. 500 kg/hour' : 'hal. 500 kg kada oras'} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" /></label>
+                      <label className="min-w-0 space-y-1 text-xs font-bold text-slate-700 dark:text-slate-300"><span className="block">{lang === 'en' ? 'Facility Location' : 'Lokasyon ng Pasilidad'} <span className="text-red-500">*</span></span><input required value={millingFacilityLocation} onChange={(e) => setMillingFacilityLocation(e.target.value)} placeholder={lang === 'en' ? 'Complete facility location' : 'Kumpletong lokasyon ng pasilidad'} className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white text-xs" /></label>
                     </div>
                     {!isKioskRegistration && <><input id="milling-proof" type="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" required={!uploadedDocs.millingProof} onChange={(e) => handleFileChange(e, 'millingProof')} className="hidden" />
                     <label htmlFor="milling-proof" className="flex justify-center px-3 py-2 rounded-xl border border-dashed border-emerald-500/50 text-xs font-bold text-emerald-700 dark:text-emerald-300 cursor-pointer"><Upload className="w-4 h-4 mr-2" />{uploadedDocs.millingProof ? `Proof uploaded: ${uploadedDocs.millingProof}` : 'Upload proof of ownership/management *'}</label></>}
@@ -1275,25 +1184,28 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
                   {lang === 'en' ? 'Choose your Registration Role' : 'Pumili ng iyong Papel sa Pagpaparehistro'}
                 </label>
 
-                <div className="auth-role-grid grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-72 overflow-y-auto p-1 border border-slate-100 dark:border-slate-800/80 rounded-xl bg-slate-50/30 dark:bg-slate-900/10">
+                <div className="auth-role-grid grid grid-cols-1 sm:grid-cols-2 gap-3 p-1 border border-slate-100 dark:border-slate-800/80 rounded-xl bg-slate-50/30 dark:bg-slate-900/10">
                   {allowedRoles.map((r) => (
                     <button
                       key={r}
                       type="button"
                       id={`role-btn-${r}`}
                       onClick={() => setRole(r)}
-                      className={`flex flex-col items-start p-3.5 border rounded-xl text-left transition-all cursor-pointer ${
+                      aria-pressed={role === r}
+                      className={`auth-role-card flex flex-row sm:flex-col items-center sm:items-start gap-3 sm:gap-0 p-2.5 sm:p-3 border rounded-xl text-left cursor-pointer ${
                         role === r
                           ? 'border-emerald-500 bg-emerald-50/45 dark:bg-emerald-950/20 ring-2 ring-emerald-500/20 dark:ring-emerald-400/20'
                           : 'border-slate-200 dark:border-slate-800 hover:border-slate-350 dark:hover:border-slate-700 bg-white dark:bg-slate-900'
                       }`}
                     >
-                      <span className="text-sm font-bold text-slate-900 dark:text-white capitalize flex items-center gap-1.5 font-display">
-                        <Briefcase className={`w-4 h-4 ${role === r ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-400'}`} />
-                        {lang === 'en' ? roleLabels[r].titleEN : roleLabels[r].titleTL}
-                      </span>
-                      <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-normal line-clamp-2">
-                        {lang === 'en' ? roleLabels[r].descEN : roleLabels[r].descTL}
+                      <img src={defaultProfileAvatar(r)} alt="" className="auth-role-image h-20 w-20 shrink-0 rounded-lg object-cover sm:mb-3 sm:h-36 sm:w-full" />
+                      <span className="min-w-0 flex-1 sm:w-full">
+                        <span className="block text-sm font-bold text-slate-900 dark:text-white font-display">
+                          {lang === 'en' ? roleLabels[r].titleEN : roleLabels[r].titleTL}
+                        </span>
+                        <span className="mt-1 block text-xs leading-snug text-slate-600 dark:text-slate-300">
+                          {lang === 'en' ? roleLabels[r].descEN : roleLabels[r].descTL}
+                        </span>
                       </span>
                     </button>
                   ))}
@@ -1480,82 +1392,6 @@ export default function Auth({ onBack, onAuthSuccess, registeredUsers, onRegiste
       )}
 
 
-      {/* GOOGLE SIGN-IN MODAL POPUP */}
-      {showGoogleModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            className="max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto bg-white dark:bg-slate-900 rounded-2xl md:rounded-3xl p-5 md:p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 relative space-y-6"
-          >
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={() => setShowGoogleModal(false)}
-              className="absolute top-5 right-5 p-2 rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-600 dark:hover:text-white bg-slate-100 dark:bg-slate-800 transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            {/* Google Identity Header */}
-            <div className="text-center space-y-2">
-              <div className="mx-auto w-12 h-12 flex items-center justify-center bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <svg className="w-7 h-7" viewBox="0 0 24 24">
-                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
-                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white font-display">
-                {lang === 'en' ? 'Sign in with Google' : 'Mag-sign in sa Google'}
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {lang === 'en'
-                  ? 'Choose an account to proceed to KAWING Platform'
-                  : 'Pumili ng account para magpatuloy sa KAWING Platform'}
-              </p>
-            </div>
-
-            {/* Custom Google Account Input */}
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-3">
-              <span className="text-[10px] uppercase font-bold text-slate-600 dark:text-slate-500 tracking-wider block">
-                {lang === 'en' ? 'Or sign in with another Google Email' : 'O mag-login gamit ang ibang Google Email'}
-              </span>
-
-              <div className="space-y-2">
-                <input
-                  type="text"
-                  placeholder={lang === 'en' ? 'Google Account Name (e.g., Juan Cruz)' : 'Pangalan sa Google (e.g., Juan Cruz)'}
-                  value={customGoogleName}
-                  onChange={(e) => setCustomGoogleName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-slate-300 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                />
-                <input
-                  type="email"
-                  placeholder={lang === 'en' ? 'Google Email (e.g., juan@gmail.com)' : 'Google Email (e.g., juan@gmail.com)'}
-                  value={customGoogleEmail}
-                  onChange={(e) => setCustomGoogleEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-slate-300 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                />
-                <button
-                  type="button"
-                  disabled={!customGoogleName.trim() || !customGoogleEmail.trim()}
-                  onClick={() => handleGoogleAccountSelect(customGoogleName.trim(), customGoogleEmail.trim())}
-                  className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
-                >
-                  <Mail className="w-4 h-4" />
-                  <span>
-                    {lang === 'en' ? 'Authenticate Google Account' : 'I-authenticate ang Google Account'}
-                  </span>
-                </button>
-              </div>
-            </div>
-
-          </motion.div>
-        </div>
-      )}
 
     </div>
   );

@@ -59,7 +59,6 @@ Set `KAWING_API_URL` to `https://YOUR_DOMAIN/api/moisture-readings`. Use a stron
 - Docker, Node.js, and Composer are not needed on cPanel after the locally built `dist/` folder is uploaded.
 - `/api/db`, `/api/db/sync`, `/api/db/clear-demo`, and PalaySense use PHP/PDO.
 - Grainy uses server-side Gemini first, then Cloudflare Workers AI within the daily caps above, and saved local help as a fallback.
-- Google sign-in falls back to the app's account chooser until the PHP OAuth callback is configured.
 
 
 ## License and Support

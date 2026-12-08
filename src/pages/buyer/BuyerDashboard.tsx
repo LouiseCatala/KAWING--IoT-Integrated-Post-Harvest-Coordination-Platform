@@ -596,7 +596,7 @@ export default function BuyerDashboard({
               <div className="bg-white dark:bg-slate-900 text-center py-16 px-4 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm transition-all duration-300">
                 <div className="w-16 h-16 bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl"><span className="inline-flex items-center gap-1.5 align-middle"><IconHeartHandshake size={24} stroke={2} aria-hidden="true" className="inline-block shrink-0" /></span></div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                  {lang === 'en' ? 'No Matching Interests Found' : 'Walang Nahanap na Interes'}
+                  {lang === 'en' ? 'No offers match this filter' : 'Walang alok na tugma sa filter na ito'}
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
                   {lang === 'en'
